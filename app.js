@@ -41,6 +41,17 @@
     setTimeout(() => t.remove(), 2200);
   }
 
+  // Two-tap confirm: works everywhere, including sandboxed frames where
+  // window.confirm() is blocked. First tap arms the button; second tap acts.
+  function armed(btn, label) {
+    if (btn.dataset.armed) return true;
+    const original = btn.textContent;
+    btn.dataset.armed = "1";
+    btn.textContent = label;
+    setTimeout(() => { delete btn.dataset.armed; btn.textContent = original; }, 3000);
+    return false;
+  }
+
   // ───────────── Tabs ─────────────
   const tabs = ["stuff", "perks", "add"];
   function showTab(name) {
@@ -122,7 +133,7 @@
       save(); renderStuff(); renderStats();
     } else if (btn.dataset.action === "delete") {
       const item = state.custom.find((c) => c.id === id);
-      if (item && confirm(`Delete "${item.name}" and its perks?`)) {
+      if (item && armed(btn, "Tap again to delete")) {
         state.custom = state.custom.filter((c) => c.id !== id);
         delete state.owned[id];
         save(); renderStuff(); renderStats();
@@ -276,6 +287,16 @@
     URL.revokeObjectURL(a.href);
   });
 
+  // Copy works where downloads are blocked (e.g. inside a Claude artifact).
+  $("#copy-btn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(state, null, 2));
+      toast("Copied! Paste it somewhere safe.");
+    } catch (err) {
+      toast("Couldn't copy. Try Export instead.");
+    }
+  });
+
   $("#import-file").addEventListener("change", async (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -291,8 +312,8 @@
     e.target.value = "";
   });
 
-  $("#reset-btn").addEventListener("click", () => {
-    if (!confirm("Clear everything you've selected and added? This can't be undone.")) return;
+  $("#reset-btn").addEventListener("click", (e) => {
+    if (!armed(e.currentTarget, "Tap again to clear everything")) return;
     state = { owned: {}, done: {}, custom: [] };
     save(); renderAll();
   });
