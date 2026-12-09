@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>girl, you already pay for that</title>
+  <meta name="description" content="See every hidden perk, credit, and protection inside the cards, memberships, and subscriptions you already pay for.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💅</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1 class="logo">girl, you already pay for that<span class="dot">.</span></h1>
+      <p class="tagline">Pick the cards, memberships, and subscriptions you have. See every perk, credit, and protection hiding inside them.</p>
+    </div>
+  </header>
+
+  <section class="stats wrap" aria-label="Your summary">
+    <div class="stat"><span class="stat-num" id="stat-pay">$0</span><span class="stat-label">you pay per year</span></div>
+    <div class="stat"><span class="stat-num" id="stat-credits">$0</span><span class="stat-label">in credits you can claim per year</span></div>
+    <div class="stat"><span class="stat-num" id="stat-perks">0</span><span class="stat-label">perks found</span></div>
+    <div class="stat"><span class="stat-num" id="stat-todo">0</span><span class="stat-label">need activating</span></div>
+  </section>
+
+  <nav class="tabs wrap" role="tablist" aria-label="Sections">
+    <button role="tab" class="tab" id="tab-stuff" aria-controls="panel-stuff" aria-selected="true">1. My stuff</button>
+    <button role="tab" class="tab" id="tab-perks" aria-controls="panel-perks" aria-selected="false">2. My perks</button>
+    <button role="tab" class="tab" id="tab-add" aria-controls="panel-add" aria-selected="false">3. Add your own</button>
+  </nav>
+
+  <main class="wrap">
+    <!-- 1. MY STUFF -->
+    <section role="tabpanel" id="panel-stuff" aria-labelledby="tab-stuff" class="panel">
+      <p class="hint">Tap everything you have. Add what you pay so you can compare it to what you get back.</p>
+      <input type="search" id="stuff-search" class="search" placeholder="Search (e.g. Costco, Amex, library)" aria-label="Search things you pay for">
+      <div id="stuff-list"></div>
+    </section>
+
+    <!-- 2. MY PERKS -->
+    <section role="tabpanel" id="panel-perks" aria-labelledby="tab-perks" class="panel" hidden>
+      <div class="filters">
+        <input type="search" id="perk-search" class="search" placeholder="Search your perks (e.g. rental car, Uber, phone)" aria-label="Search your perks">
+        <label class="check"><input type="checkbox" id="f-hidden"> 💎 Only hidden gems</label>
+        <label class="check"><input type="checkbox" id="f-enroll"> ⚡ Only needs activating</label>
+        <label class="check"><input type="checkbox" id="f-hide-done"> Hide ones I've done</label>
+      </div>
+      <div id="perk-list"></div>
+    </section>
+
+    <!-- 3. ADD YOUR OWN -->
+    <section role="tabpanel" id="panel-add" aria-labelledby="tab-add" class="panel" hidden>
+      <p class="hint">Missing something? Add it with its perks. It stays on this device only.</p>
+      <form id="custom-form" class="card form">
+        <label>Name <input name="name" required maxlength="80" placeholder="e.g. Delta SkyMiles Gold card"></label>
+        <label>Type
+          <select name="type" id="custom-type"></select>
+        </label>
+        <fieldset>
+          <legend>Perks</legend>
+          <div id="custom-perks"></div>
+          <button type="button" class="btn ghost" id="add-perk-row">+ Add another perk</button>
+        </fieldset>
+        <button type="submit" class="btn primary">Save it</button>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p><strong>Heads up:</strong> perks change often and many depend on your exact plan, card version, or location. Dollar values are what you'd get if you use the credit fully. Always confirm with the provider before you count on a benefit, especially insurance.</p>
+    <p>Your data never leaves this browser. Back it up or move it to another device:</p>
+    <div class="footer-actions">
+      <button class="btn ghost" id="export-btn">Export my data</button>
+      <label class="btn ghost file-btn">Import data<input type="file" id="import-file" accept="application/json" hidden></label>
+      <button class="btn ghost danger" id="reset-btn">Clear everything</button>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
