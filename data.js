@@ -254,6 +254,17 @@ window.CATALOG = [
     ],
   },
 
+  {
+    id: "instacart-plus", name: "Instacart+", type: "sub", reviewed: "2026-12",
+    benefits: [
+      { title: "Free Peacock Premium", detail: "Peacock Premium (with ads) is included with Instacart+ at no extra cost.", how: "Activate it from the Instacart+ section of your Instacart account, then sign in to Peacock.", cat: "entertainment", kind: "access", enroll: true, hidden: true },
+      { title: "Share with your household", detail: "Add another person in your household to your membership so they get the benefits too.", how: "Instacart app → Account → Instacart+ → invite a household member.", cat: "money", kind: "perk", enroll: true, hidden: true },
+      { title: "Credit back on pickup orders", detail: "Earn Instacart credits back on eligible pickup orders.", how: "Choose Pickup instead of Delivery at checkout. Credits apply to future orders.", cat: "money", kind: "credit", hidden: true },
+      { title: "$0 delivery fees", detail: "$0 delivery fee and lower service fees on orders over the minimum (usually $35).", how: "Automatic at checkout. Combine small orders to clear the minimum.", cat: "food", kind: "perk" },
+      { title: "Member-only deals", detail: "Extra discounts and promos only for Instacart+ members.", how: "Look for the Instacart+ deal tags while you shop.", cat: "shopping", kind: "discount" },
+    ],
+  },
+
   // ───────────────────────── PHONE PLANS ─────────────────────────
   {
     id: "t-mobile", name: "T-Mobile", type: "phone", reviewed: "2026-12",
